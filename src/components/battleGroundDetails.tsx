@@ -548,12 +548,17 @@ const BattleGroundDetails = () => {
             }
             defenderRepeatedAttack++;
 
-            const attackerAttack =
-                attacker.config.attack + (attacker.boostedBonus ? 0.5 : 0);
+            // Infiltration (Cloak/Dinghy) always hits like a full-health
+            // attack-2 unit, regardless of the unit's own remaining HP.
+            const isInfiltrating =
+                attacker.config.skills.includes("infiltrate");
+            const attackerAttack = isInfiltrating
+                ? 2
+                : attacker.config.attack + (attacker.boostedBonus ? 0.5 : 0);
 
             const attackForce = calculateAttackForce(
                 attackerAttack,
-                attacker.healthBefore,
+                isInfiltrating ? attacker.healthMax : attacker.healthBefore,
                 attacker.healthMax
             );
 
@@ -666,7 +671,8 @@ const BattleGroundDetails = () => {
 
             // Exploding units are always consumed after attacking,
             // whether or not the defender survives.
-            if (isExploding) {
+            // Likewise an infiltrating Cloak/Dinghy is replaced by Daggers/Pirates.
+            if (isExploding || isInfiltrating) {
                 attacker.healthAfter = 0;
             }
         });

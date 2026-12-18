@@ -385,4 +385,32 @@ test.describe("Battle Calculation", () => {
         await expectAttackerHealth(page, 0, 2);
         await expectAttackerHealth(page, 10, 3);
     });
+
+    // Infiltrate deals damage as a full-health attack-2 unit (like a Warrior)
+    // regardless of the Cloak's own HP, and the Cloak is consumed.
+    test("infiltrating Cloak hits like a full-health warrior", async ({
+        page,
+    }) => {
+        await setGameVersion(page, "116");
+        await goToNextAttackersPage(page);
+        await addAttacker(page, "cloak");
+        await addDefender(page, "warrior");
+        await expectDefenderHealth(page, 5);
+        await expectAttackerHealth(page, 0);
+        await changeAttackerHealth(page, 0, 1);
+        await expectDefenderHealth(page, 5);
+        await expectAttackerHealth(page, 0);
+    });
+
+    test("infiltrating Dinghy hits like a full-health warrior", async ({
+        page,
+    }) => {
+        await setGameVersion(page, "116");
+        await goToNextAttackersPage(page);
+        await addAttacker(page, "dinghy");
+        await addDefender(page, "warrior");
+        await changeAttackerHealth(page, 0, 1);
+        await expectDefenderHealth(page, 5);
+        await expectAttackerHealth(page, 0);
+    });
 });

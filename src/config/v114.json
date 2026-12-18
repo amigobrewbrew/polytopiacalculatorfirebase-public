@@ -76,7 +76,7 @@
             "maxHealth": 5,
             "attack": 0,
             "defence": 0.5,
-            "skills": ["stiff"]
+            "skills": ["stiff", "infiltrate"]
         },
         {
             "name": "Dagger",
@@ -140,7 +140,7 @@
             "maxHealth": 5,
             "attack": 0,
             "defence": 0.5,
-            "skills": ["static", "stiff"]
+            "skills": ["static", "stiff", "infiltrate"]
         },
         {
             "name": "Pirate",
