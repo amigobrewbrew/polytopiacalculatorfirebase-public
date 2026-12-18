@@ -316,6 +316,23 @@ test.describe("Battle Calculation", () => {
         await expectDefenderHealth(page, 4);
     });
 
+    test("v116: doomux vs giant hp31 with DEF and POIS → 21 / 13", async ({
+        page,
+    }) => {
+        await setGameVersion(page, "116");
+        await goToNextAttackersPage(page);
+        await goToNextAttackersPage(page);
+        await goToNextAttackersPage(page);
+        await goToNextAttackersPage(page);
+        await addAttacker(page, "doomux");
+        await addDefender(page, "giant");
+        await changeDefenderHealth(page, 0, 31);
+        await toggleDefenderDefence(page);
+        await toggleDefenderPoison(page);
+        await expectDefenderHealth(page, 21);
+        await expectAttackerHealth(page, 13);
+    });
+
     test("should calculate damage with DEF and POIS in version 108", async ({
         page,
     }) => {

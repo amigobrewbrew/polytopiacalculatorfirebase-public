@@ -567,8 +567,11 @@ const BattleGroundDetails = () => {
                     // Force defense bonus to 0.7
                     defenderDefenseBonus = 0.7;
                 } else {
-                    // Just halve the defense bonus
-                    defenderDefenseBonus = defenderDefenseBonus * 0.5;
+                    // Halve the defense bonus, truncated to tenths as in-game
+                    // (so 1.5 becomes 0.7, not 0.75)
+                    defenderDefenseBonus =
+                        Math.floor(Math.round(defenderDefenseBonus * 10) / 2) /
+                        10;
                 }
             }
 
